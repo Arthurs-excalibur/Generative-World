@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="StressOUT – A browser-based Three.js sandbox game with FBX model support, first-person controls, and real-time object interaction." />
+    <title>StressOUT – 3D Sandbox</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+
+    <!-- Loading Screen -->
+    <div id="loading-screen">
+      <div class="loading-content">
+        <div class="logo-mark">
+          <svg width="64" height="64" viewBox="0 0 64 64" fill="none">
+            <polygon points="32,4 60,54 4,54" fill="none" stroke="url(#grad)" stroke-width="3" stroke-linejoin="round"/>
+            <circle cx="32" cy="38" r="8" fill="url(#grad)" opacity="0.9"/>
+            <defs>
+              <linearGradient id="grad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" style="stop-color:#7C3AED"/>
+                <stop offset="100%" style="stop-color:#06B6D4"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+        <h1 class="game-title">STRESS<span>OUT</span></h1>
+        <p class="game-subtitle">3D Sandbox Experience</p>
+        <div class="progress-container">
+          <div class="progress-bar" id="progress-bar"></div>
+        </div>
+        <p class="loading-status" id="loading-status">Initializing engine…</p>
+        <div class="loading-tips">
+          <p id="loading-tip">Tip: Press <kbd>F</kbd> to spawn objects · <kbd>Tab</kbd> to toggle debug panel</p>
+        </div>
+      </div>
+      <div class="loading-bg"></div>
+    </div>
+
+    <!-- HUD Overlay -->
+    <div id="hud" class="hidden">
+      <!-- Top-left stats -->
+      <div class="hud-panel hud-stats" id="hud-stats">
+        <div class="stat-row">
+          <span class="stat-label">FPS</span>
+          <span class="stat-value" id="fps-counter">60</span>
+        </div>
+        <div class="stat-row">
+          <span class="stat-label">OBJ</span>
+          <span class="stat-value" id="object-count">0</span>
+        </div>
+        <div class="stat-row">
+          <span class="stat-label">TRI</span>
+          <span class="stat-value" id="tri-count">0</span>
+        </div>
+      </div>
+
+      <!-- Crosshair -->
+      <div class="crosshair" id="crosshair">
+        <div class="ch-h"></div>
+        <div class="ch-v"></div>
+        <div class="ch-dot"></div>
+      </div>
+
+
+
+      <!-- Debug panel (Tab) -->
+      <div class="hud-panel debug-panel hidden" id="debug-panel">
+        <div class="debug-title">⚡ Debug Console</div>
+        <div id="debug-log"></div>
+        <div class="debug-row"><span>Renderer</span><span id="dbg-renderer">—</span></div>
+        <div class="debug-row"><span>Draw Calls</span><span id="dbg-drawcalls">—</span></div>
+        <div class="debug-row"><span>Geometries</span><span id="dbg-geo">—</span></div>
+        <div class="debug-row"><span>Textures</span><span id="dbg-tex">—</span></div>
+      </div>
+
+      <!-- Click-to-enter prompt -->
+      <div class="enter-prompt" id="enter-prompt">
+        <div class="prompt-inner">
+          <div class="key-icon">Click</div>
+          <span>to capture mouse &amp; enter sandbox</span>
+        </div>
+        <div class="controls-hint">
+          WASD · Mouse Look · Space Jump · Shift Sprint<br/>
+          Tab Debug
+        </div>
+      </div>
+    </div>
+
+
+
+    <!-- Canvas will be appended by Three.js renderer -->
+    <div id="canvas-container"></div>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
